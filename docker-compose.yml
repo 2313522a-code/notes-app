@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16
+    ports:
+      - "127.0.0.1:5433:5432"
+    environment:
+      POSTGRES_USER: notes
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: notes
+    volumes:
+      - notes-pg:/var/lib/postgresql/data
+
+volumes:
+  notes-pg:
